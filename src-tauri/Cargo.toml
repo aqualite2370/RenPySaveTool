@@ -1,0 +1,19 @@
+[package]
+name = "renpy-save-tool"
+version = "0.3.2"
+description = "Ren'Py Save Tool"
+authors = ["RenPy Save Tool"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde_json = "1"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

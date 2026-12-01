@@ -1,0 +1,58 @@
+import type { Locale } from './i18n';
+let locale: Locale = 'zh';
+export const setTranslationLocale = (value: Locale) => { locale = value; };
+const en: Record<string, string> = {
+  "永久删除备份": "Permanently delete backup", "删除备份": "Delete backup", "个文件": "files",
+  "永久删除后无法撤销。": "Permanent deletion cannot be undone.", "永久删除": "Delete permanently",
+  "正在删除备份": "Deleting backup", "备份已永久删除": "Backup permanently deleted",
+  "使用说明~": "Quick guide~",
+  "旧数据可迁移到安装目录": "Existing data can be migrated",
+  "数据目录不可写，请选择其他目录": "Data folder is not writable. Choose another folder.",
+  "设置数据目录": "Set data folder",
+  "Windows 选择安装目录或其中的 EXE；Android 选择 APK。可从兼容性面板导出独立修改版 APK。": "Windows: choose the game folder or EXE. Android: choose the APK. Export a modified copy from Compatibility.",
+  "操作未完成，请稍后重试。": "The operation could not be completed. Try again.",
+  "Ren’Py 脚本": "Ren'Py script", "存档归档": "Save archive", "游戏程序": "Game executable",
+  "尚无记录": "No record", "关闭": "Close", "Ren'Py 存档工具": "Ren'Py Save Tool", "存档工具": "Save Tool", "简体中文": "简体中文",
+  "正在读取游戏与脚本": "Reading game and scripts", "正在处理存档": "Processing saves", "已关联存档目录，并备份找到的存档。": "Save folder linked and original saves backed up.", "已完成。": "Done.",
+  "正在生成脚本预览": "Generating script preview", "正在备份并写入解锁方案": "Backing up and applying unlock", "正在校验并恢复存档": "Verifying and restoring saves", "正在检测 ADB 设备": "Detecting ADB devices", "正在保存偏好": "Saving preferences",
+  "游戏资料库": "Library", "备份记录": "Backups", "设备连接": "Devices", "偏好设置": "Settings", "工作空间": "Workspace", "主导航": "Navigation", "最近导入": "Recent", "导入后在这里快速访问": "No recent imports", "存档备份": "Save backups", "写入前自动备份": "Back up before writing", "本地工作空间": "Local workspace", "使用说明": "Help",
+  "导入游戏": "Import game", "平台筛选": "Platform filter", "全部游戏": "All games", "搜索游戏": "Search games", "搜索游戏…": "Search games…", "卡片视图": "Card view", "列表视图": "List view", "正在打开工作空间": "Opening workspace", "读取本地游戏与备份记录": "Reading games and backups", "个存档": " saves", "等待关联存档": "Link saves", "APK、EXE 或游戏目录": "APK, EXE, or game folder", "没有找到对应游戏": "No matching games", "换个平台或搜索词试试。": "Try another filter or search.", "原始存档已保留": "Original saves preserved", "选择游戏": "Choose game", "支持 .apk、.exe 和游戏安装目录": ".apk, .exe, or game folder",
+  "资料库": "Library", "正在重新分析游戏": "Analyzing game", "脚本与存档状态已更新。": "Scripts and save locations updated.", "重新检索": "Rescan", "打开游戏目录": "Open game folder", "正在打开目录": "Opening folder", "启动补丁已安装": "Launch patch installed", "份脚本": " scripts", "个图像声明": " images", "原始存档已备份": "Original saves backed up",
+  "剧情与存档": "Story & saves", "画廊解锁": "Gallery", "存档管理": "Files & backups", "脚本预览": "Script", "等待识别字段": "No fields detected", "画廊图像": "Gallery images", "将脚本中的图像声明标记为已看过": "Mark declared images as seen", "解锁画廊图像": "Unlock gallery images", "回想与章节": "Replays & chapters", "将剧情标签标记为已看过，可能同时影响跳过功能": "Mark labels as seen; may also affect skipping", "解锁回想与章节": "Unlock replays and chapters", "游戏专属字段": "Game fields", "取消全选": "Clear selection", "选择全部": "Select all", "查找解锁字段…": "Search unlock fields…", "搜索字段": "Search fields", "字符串值，保留原值": "String; keep original", "设为 True": "Set to True", "需适配": "Adapter needed", "条件匹配": "Condition", "名称匹配": "Name",
+  "未匹配到专属字段。仍可尝试图像和剧情标签；自定义解锁逻辑需要进一步适配。": "No game fields matched. Image and label markers remain available; custom conditions may need an adapter.",
+  "写入方式": "Write method", "原始文件将自动备份": "Original files backed up automatically", "直接写入存档": "Edit persistent", "修改已有 persistent，保留剧情进度": "Edit persistent and preserve story slots", "生成启动补丁": "Launch patch", "Android 可在脚本预览中导出": "Export from Script for Android", "由游戏自身写出带签名的有效存档": "The game creates a signed save", "条分析提示": " parser notices", "仅写入选中的字段。自定义或动态生成的画廊条件，可能需要额外适配。": "Only selected fields are written. Custom or dynamic gallery conditions may need an adapter.", "备份并安装补丁": "Back up & install patch", "备份并写入存档": "Back up & apply",
+  "存档文件": "Save files", "关联目录": "Link folder", "导入存档": "Import saves", "导出存档": "Export saves", "打包为 ZIP 归档": "Export ZIP archive", "正在备份原始存档": "Backing up original saves", "存档已备份并完成校验。": "Backup created and verified.", "立即备份": "Back up now", "个存档文件": " save files", "含 persistent 持久化存档": "Persistent and story saves", "剧情存档目录": "Story save folder", "个 ·": "files ·", "尚未找到存档": "No saves found", "在设备连接中读取手机存档，或手动导入存档。": "Pull from Devices or import an existing save.", "先运行游戏一次，或关联已有存档目录。": "Run the game once or link an existing save folder.", "连接设备": "Connect device", "这个游戏的备份": "Game backups", "份快照": " snapshots", "正在打开备份目录": "Opening backup folder",
+  "启动脚本": "Launch script", "导出 .rpy": "Export .rpy", "复制脚本": "Copy script", "脚本已复制。": "Script copied.", "复制失败，请导出脚本。": "Copy failed. Export the script instead.", "正在生成脚本…": "Generating script…", "Windows 放入 game 目录后运行；APK 需在可编辑的游戏工程中使用，不能直接注入已签名安装包。": "Windows: place in game/ and run once. Android: requires an editable project; signed APKs cannot be patched directly.", "正在备份并移除补丁": "Backing up and removing patch", "启动补丁已移除，已生成的存档继续保留。": "Patch removed. Generated saves remain.", "已运行游戏，移除启动补丁": "Remove used launch patch", "存档概况": "Save overview", "存档位置": "Save locations", "关联存档目录": "Link save folder", "正在打开存档目录": "Opening save folder", "含 persistent": "Includes persistent", "连接设备后读取存档": "Connect a device to pull saves", "尚未发现存档目录": "No save folder found", "连接 Android": "Connect Android", "手动关联": "Link manually", "最近备份": "Latest backup", "查看备份": "View backups", "首次写入前，自动创建完整快照。": "A snapshot is created before writing.", "最近操作": "Recent activity", "收录到资料库": "Imported",
+  "打开备份目录": "Open backup folder", "份独立快照": " snapshots", "本地备份大小": "Backup size", "恢复前逐文件校验": "Verify every file before restore",
+  "正在请求模拟器调试权限": "Requesting emulator debug access", "模拟器 root": "Emulator root", "刷新设备": "Refresh devices", "可用设备": "Available devices", "ADB 已就绪": "ADB ready", "未找到 ADB": "ADB not found", "已连接": "Connected", "请在设备上授权": "Authorize on device", "等待设备连接": "Waiting for device", "先配置 Android 调试桥": "Configure Android Debug Bridge", "用 USB 连接手机并开启 USB 调试，或启动 Android 模拟器。": "Connect with USB debugging enabled, or start an emulator.", "选择本机的 adb.exe，即可检测已连接设备。": "Select adb.exe to detect devices.", "更换 ADB 路径": "Change ADB path", "选择 adb.exe": "Choose adb.exe", "应用与存档": "App & saves", "先读取，再修改，最后写回": "Pull, edit, then push", "选择资料库中的 Android 游戏": "Android game", "选择一个游戏": "Select a game", "Android 应用包名": "Android package name", "正在读取设备应用列表": "Reading installed packages", "应用包名已加载，输入时可查看候选。": "Installed packages loaded.", "读取应用": "Read packages", "正在提取并备份设备存档": "Pulling and backing up device saves", "读取并备份": "Pull & back up", "正在备份设备原件并写回": "Backing up device originals and pushing", "写回设备": "Push to device", "前往解锁方案": "Open save workbench",
+  "开启 USB 调试": "Enable USB debugging", "在手机的开发者选项中启用，连接后允许这台电脑调试。": "Enable in Developer options and authorize this computer.", "读取一份原件": "Pull original saves", "先运行游戏产生存档，再读取到本机并自动创建备份。": "Run the game, then pull and back up its saves.", "准备好，再带回去": "Push edited saves", "退出设备上的游戏，修改本地存档，然后写回同一设备。": "Close the game, edit locally, and push to the same device.", "新版 Android 可能限制共享目录；应用私有存档需要游戏允许 run-as。读取失败时会保留明确的诊断信息。": "Android may restrict shared folders. Private saves require run-as or a rooted debug emulator.",
+  "备份与工作空间": "Backups & workspace", "备份位置": "Backup folder", "更改后，新备份会写入此处；原目录中的备份继续保留。": "New backups use this folder. Previous backups remain available.", "选择目录": "Choose folder", "本地数据": "Local data", "打开数据目录": "Open data folder", "正在打开数据目录": "Opening data folder", "Android 调试桥": "Android Debug Bridge", "ADB 可执行文件": "ADB executable", "自动检索 PATH、Android SDK 和 AgentVN 工具链": "Auto-detect PATH, Android SDK, and AgentVN toolchain", "选择文件": "Choose file", "外观与交互": "Appearance & interaction", "深色外观": "Dark mode", "减少动态效果": "Reduce motion", "保留颜色反馈，减弱界面位移": "Keep color feedback and reduce movement", "关闭提示": "Dismiss notification",
+  "APK、EXE 或游戏安装目录": "APK, EXE, or game folder", "导出启动脚本": "Export launch script", "配置 ADB": "Configure ADB", "选择备份位置": "Choose backup folder", "APK / EXE / 游戏目录": "APK / EXE / Game folder", "游戏路径": "Game path", "文件或目录路径": "File or folder path", "粘贴 APK、EXE 或安装目录的完整路径": "Paste the full APK, EXE, or game folder path", "粘贴完整路径，或使用下方按钮选择": "Paste a full path or browse below", "浏览": "Browse", "选择安装目录": "Choose game folder", "浏览器预览中请粘贴完整路径；桌面版本支持系统文件选择器。": "Paste a local path in web preview. The desktop app has a file picker.", "导入覆盖前，当前存档会自动备份。": "Current saves are backed up before import.", "所有处理均在本机完成": "Processed locally", "正在处理…": "Processing…", "确认": "Confirm", "写入解锁方案": "Apply gallery unlock", "恢复这份存档快照": "Restore snapshot", "先备份当前状态": "Back up current files", "校验原始文件": "Verify source files", "保留恢复入口": "Keep restoration available", "专属字段": "Game fields", "项": " fields", "图像 / 回想": "Images / replays", "图像": "Images", "回想": "Replays", "未选择": "None", "取消": "Cancel", "备份并继续": "Back up & continue", "备份并恢复": "Back up & restore",
+  "导入完整游戏": "Import a complete game", "Windows 选择安装目录或其中的 EXE；Android 选择 APK。原包不会被重新打包。": "Windows: choose the installation folder or EXE. Android: choose the APK.", "找到原始存档": "Locate original saves", "Windows 检索 game/saves 与 AppData/RenPy；Android 通过 ADB 读取可访问的目录。": "Windows searches game/saves and AppData/RenPy. Android reads accessible saves through ADB.", "检查，再写入": "Review and apply", "检查识别字段。已有 persistent 可以直接修改；Windows 也可通过启动补丁让游戏写出存档。每次写入前都备份。": "Review fields before applying. Edit persistent directly, or use a Windows launch patch. All writes are backed up.", "字段按脚本条件与命名匹配，无法保证任意游戏自动全解锁。混淆资源、自定义条件、签名或 Android 目录权限会影响支持范围。": "Detection uses script conditions and names. Obfuscation, custom logic, signatures, and Android permissions affect compatibility.", "脚本解析使用 unrpyc（MIT，Yuri K. Schlesner、CensoredUsername、Jackmcbarn）。签名兼容依据 Ren’Py 的公开存档格式实现。": "Script parsing: unrpyc (MIT; Yuri K. Schlesner, CensoredUsername, Jackmcbarn). Signatures follow Ren'Py's public save format.", "还没有备份记录": "No backups yet", "导入已有存档，或执行第一次写入时，将自动创建快照。": "A snapshot is created on import or before the first write.", "个文件 ·": "files ·", "恢复": "Restore",
+};
+export function tx(value: string): string {
+  if (locale !== 'en') return value;
+  if (value in en) return en[value];
+  const patterns: [RegExp, (...parts: string[]) => string][] = [
+    [/^已导入 (.+)，原始存档已自动备份。$/, name => `Imported ${name}. Original saves backed up.`],
+    [/^已导入 (.+)。$/, name => `Imported ${name}.`],
+    [/^(\d+) 份快照 · (.+)$/, (count, size) => `${count} snapshots · ${size}`],
+    [/^识别到 (\d+) 个字段$/, n => `${n} fields detected`],
+    [/^(\d+) 个字典键$/, n => `${n} dictionary keys`],
+    [/^(\d+) 个列表项$/, n => `${n} list items`],
+    [/^(\d+) 个文件$/, n => `${n} files`],
+    [/^设为 (.+)$/, n => `Set to ${n}`],
+    [/^打开备份 (.+)$/, id => `Open backup ${id}`],
+    [/^已读取并备份 (\d+) 个设备存档。$/, n => `Pulled and backed up ${n} device files.`],
+    [/^将为「(.+)」.*$/, name => `Apply the selected changes to ${name}. Close the game first so its running state cannot overwrite edits.`],
+    [/^将恢复「(.+)」在 (.+) 保存的文件。请先退出游戏。$/, (name, date) => `Restore ${name} from ${date}. Close the game first.`],
+    [/^(.*)(前|首次导入|原始存档|手动备份|设备原始存档|自动快照|已导入|已恢复备份|已写入解锁存档|启动补丁已移除|启动补丁已安装|设备存档已读取|存档已写回设备).*$/, () => 'Save snapshot'],
+    [/^存档已写回设备.*$/, () => 'Saves pushed to device. Device originals backed up.'],
+    [/^解锁存档已写入.*$/, () => 'Gallery state written. Originals backed up.'],
+    [/^存档已恢复.*$/, () => 'Saves restored. Previous state also backed up.'],
+    [/^补丁已安装.*$/, () => 'Patch installed. Launch the game once, then remove it.'],
+    [/^模拟器.*|^adbd.*/, () => 'Emulator debug access updated.'],
+  ];
+  for (const [pattern, format] of patterns) { const match = value.match(pattern); if (match) return format(...match.slice(1)); }
+  return value;
+}

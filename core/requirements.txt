@@ -1,0 +1,2 @@
+ecdsa==0.19.1
+pyinstaller>=6.0,<7

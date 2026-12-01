@@ -1,0 +1,13 @@
+export type Field = { key: string; kind: 'bool' | 'dict' | 'list' | 'number' | 'string'; value: boolean | number | string; keys: string[]; indices: number[]; source: string; line: number; evidence: string; confidence: 'high' | 'medium'; selected: boolean; supported?: boolean };
+export type SyncSupport = { state: 'detected' | 'limited' | 'disabled' | 'unknown'; reason: string; upload: boolean; download: boolean; protocol: boolean; evidence: { file: string; line: number; action: string }[]; runtime: 'unverified'; adbFree: boolean };
+export type GallerySupport = { buttonCount: number; imageNames: string[]; conditionCount: number; dynamicCount: number; evidence: { source: string; line: number; method: string }[] };
+export type Analysis = { fields: Field[]; warnings: string[]; scriptCount: number; archiveCount: number; conditionCount: number; images: string[]; labels: string[]; analyzedAt: string; saveDirectory: string | null; syncSupport?: SyncSupport; gallerySupport?: GallerySupport; bonusSupport?: { gates: { variable: string; field: string; stores: string[]; screen: string; state: 'missing-content' | 'separate-state'; source: string; line: number }[] } };
+export type Game = { id: string; name: string; platform: 'windows' | 'android'; sourcePath: string; gameDir: string; engine: string; importedAt: string; lastAction: string; lastBackup?: string; lastUnlocked?: string; lastScanned?: string; saveDirectory?: string; saveCount: number; saveLocations: { path: string; count: number; size: number; persistent: boolean }[]; packageName: string; deviceSerial: string; patchInstalled: boolean; analysis?: Analysis };
+export type Backup = { id: string; gameId: string; gameName: string; createdAt: string; reason: string; size: number; fileCount: number; manifestHash: string; path: string };
+export type Settings = { adbPath: string; backupRoot: string; theme: string; locale?: 'zh' | 'en'; androidBuildTools?: string; javaPath?: string; renpySdk?: string };
+export type Bootstrap = { games: Game[]; backups: Backup[]; settings: Settings; dataDir: string; version: string; adbAvailable: boolean; storage?: { defaultDir: string; legacyDir: string; legacySource?: string; migrationAvailable: boolean; writable: boolean } };
+export type Device = { serial: string; status: string; model: string };
+export type Adb = { available: boolean; path: string; devices: Device[] };
+
+export type SaveGroup = { id: string; path: string; paths: string[]; persistentPath: string; gallery: string; story: string; createdAt: string };
+export type TransferRequest = { route?: 'local' | 'direct' | 'sync'; direction?: 'import' | 'export'; group?: SaveGroup; serial?: string; localAction?: 'write' | 'package'; paths?: string[] };
